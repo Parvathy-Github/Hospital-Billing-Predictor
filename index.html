@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hospital Billing Amount Predictor</title>
+
+  <style>
+    :root{
+      --bg: #f5f7fb;             /* page background */
+      --card: #ffffff;           /* card background */
+      --text: #0f172a;           /* main text */
+      --muted: #334155;          /* labels */
+      --accent: #2563eb;         /* buttons */
+      --accent-2: #1d4ed8;       /* button hover */
+      --ring: rgba(37,99,235,0.25);
+      --shadow: 0 10px 30px rgba(2, 6, 23, 0.07);
+      --radius: 16px;
+    }
+
+    /* Page */
+   html, body {
+     height: 100%;
+     margin: 0;
+     font-family: ui-sans-serif, system-ui;
+     color: var(--text);
+     background-color: #dbf7f9ff
+    }
+
+
+    /* Container */
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: start center;
+      padding: 4vh 2vw;
+    }
+
+    .card {
+      width: min(1200px, 94vw);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 3.5vw, 40px);
+      border: 1px solid #eef2f7;
+    }
+
+    /* Header */
+    .title {
+      font-size: clamp(22px, 3.2vw, 36px);
+      margin: 0 0 18px 0;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: #64748b;
+      margin: 0 0 24px 0;
+      font-size: 0.98rem;
+    }
+
+    /* Grid form */
+    form .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px clamp(12px, 2vw, 20px);
+    }
+    /* Two-column fields by default (span 6 of 12) */
+    .col-6 { grid-column: span 6; }
+    .col-12{ grid-column: span 12; }
+
+    label {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 2px 0 6px 2px;
+    }
+
+    input, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 12px;
+      border: 1px solid #dbe3ef;
+      border-radius: 10px;
+      background: #fbfdff;
+      color: var(--text);
+      outline: none;
+      transition: box-shadow .18s ease, border-color .18s ease, background .18s ease;
+      font-size: 0.98rem;
+    }
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--ring);
+      background: #ffffff;
+    }
+
+    .actions {
+      grid-column: span 12;
+      display: flex;
+      justify-content: flex-start;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      font-size: 0.98rem;
+      box-shadow: 0 8px 18px rgba(37,99,235,0.25);
+      transition: transform .08s ease, background .15s ease, box-shadow .15s ease;
+    }
+    button:hover { background: var(--accent-2); }
+    button:active { transform: translateY(1px); }
+
+    /* Result centered at bottom */
+    .result {
+      grid-column: 3 / span 8;    /* centered band */
+      margin-top: 6px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #f1f5ff;
+      color: #0b3b9c;
+      border: 1px solid #d7e3ff;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    /* Responsive: stack on small screens */
+    @media (max-width: 880px) {
+      .col-6 { grid-column: span 12; }
+      .result { grid-column: span 12; }
+      .actions { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 class="title">Hospital Billing Amount Predictor</h1>
+      <p class="subtitle">Fill the details below. Values are processed on your device and predicted locally.</p>
+
+      <form method="POST" action="/predict">
+        <div class="grid">
+          <div class="col-6">
+            <label>Age</label>
+            <input type="number" name="Age" min="0" max="120" placeholder="e.g., 44" required />
+          </div>
+
+          <div class="col-6">
+            <label>Gender</label>
+            <select name="Gender">
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label>Blood Type</label>
+            <select name="Blood Type">
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label>Medical Condition</label>
+            <select name="Medical Condition">
+              <option>Asthma</option><option>Cancer</option><option>Diabetes</option>
+              <option>Hypertension</option><option>Obesity</option><option>Arthritis</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label>Date of Admission</label>
+            <input type="date" name="Date of Admission" required />
+          </div>
+
+          <div class="col-6">
+            <label>Discharge Date</label>
+            <input type="date" name="Discharge Date" required />
+          </div>
+
+          <div class="col-6">
+            <label>Insurance Provider</label>
+            <select name="Insurance Provider">
+              <option>Blue Cross</option><option>Cigna</option><option>Medicare</option>
+              <option>UnitedHealthcare</option><option>Aetna</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label>Admission Type</label>
+            <select name="Admission Type">
+              <option>Emergency</option><option>Urgent</option><option>Elective</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label>Medication</label>
+            <select name="Medication">
+              <option>Paracetamol</option><option>Ibuprofen</option><option>Aspirin</option>
+              <option>Penicillin</option><option>Lipitor</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label>Test Results</label>
+            <select name="Test Results">
+              <option>Normal</option><option>Abnormal</option><option>Inconclusive</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label>Doctor</label>
+            <input type="text" name="Doctor" placeholder="e.g., Matthew Smith" />
+          </div>
+
+          <div class="col-6">
+            <label>Hospital</label>
+            <input type="text" name="Hospital" placeholder="e.g., Kim Inc" />
+          </div>
+
+          <div class="col-6">
+            <label>Patient Name (optional)</label>
+            <input type="text" name="Name" placeholder="e.g., John Doe" />
+          </div>
+
+          <div class="col-6">
+            <label>Room Number (optional)</label>
+            <input type="number" name="Room Number" placeholder="e.g., 205" />
+          </div>
+
+          <div class="actions">
+            <button type="submit">Predict Billing Amount</button>
+          </div>
+
+          {% if prediction %}
+          <div class="result">
+            Predicted Bill: ₹ {{ prediction }}
+          </div>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+
